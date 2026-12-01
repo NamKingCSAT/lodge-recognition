@@ -65,9 +65,15 @@ function getYearLabel(member: Member) {
 
 function getDistrictLabel(member: Member) {
   return member.districtPositions
-    .map((position) =>
-      position.status === "past" ? `Past ${position.title}` : position.title,
-    )
+    .map((position) => {
+      const title = position.title.trim();
+
+      if (position.status === "past" && !/^past\b/i.test(title)) {
+        return `Past ${title}`;
+      }
+
+      return title;
+    })
     .join(" · ");
 }
 
