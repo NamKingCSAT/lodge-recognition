@@ -615,6 +615,8 @@ export const MemberScalarFieldEnum = {
   currentLodgeOffice: 'currentLodgeOffice',
   notes: 'notes',
   isFrequent: 'isFrequent',
+  formalIntroductionGroup: 'formalIntroductionGroup',
+  formalIntroductionOrder: 'formalIntroductionOrder',
   isArchived: 'isArchived',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

@@ -435,14 +435,6 @@ export type EnumPositionStatusFieldUpdateOperationsInput = {
   set?: $Enums.PositionStatus
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type DistrictPositionCreateWithoutMemberInput = {
   id?: string
   title: string

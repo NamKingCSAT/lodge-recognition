@@ -28,10 +28,14 @@ export type AggregateMember = {
 
 export type MemberAvgAggregateOutputType = {
   pastMasterYears: number | null
+  formalIntroductionGroup: number | null
+  formalIntroductionOrder: number | null
 }
 
 export type MemberSumAggregateOutputType = {
   pastMasterYears: number[]
+  formalIntroductionGroup: number | null
+  formalIntroductionOrder: number | null
 }
 
 export type MemberMinAggregateOutputType = {
@@ -43,6 +47,8 @@ export type MemberMinAggregateOutputType = {
   currentLodgeOffice: string | null
   notes: string | null
   isFrequent: boolean | null
+  formalIntroductionGroup: number | null
+  formalIntroductionOrder: number | null
   isArchived: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -57,6 +63,8 @@ export type MemberMaxAggregateOutputType = {
   currentLodgeOffice: string | null
   notes: string | null
   isFrequent: boolean | null
+  formalIntroductionGroup: number | null
+  formalIntroductionOrder: number | null
   isArchived: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -72,6 +80,8 @@ export type MemberCountAggregateOutputType = {
   currentLodgeOffice: number
   notes: number
   isFrequent: number
+  formalIntroductionGroup: number
+  formalIntroductionOrder: number
   isArchived: number
   createdAt: number
   updatedAt: number
@@ -81,10 +91,14 @@ export type MemberCountAggregateOutputType = {
 
 export type MemberAvgAggregateInputType = {
   pastMasterYears?: true
+  formalIntroductionGroup?: true
+  formalIntroductionOrder?: true
 }
 
 export type MemberSumAggregateInputType = {
   pastMasterYears?: true
+  formalIntroductionGroup?: true
+  formalIntroductionOrder?: true
 }
 
 export type MemberMinAggregateInputType = {
@@ -96,6 +110,8 @@ export type MemberMinAggregateInputType = {
   currentLodgeOffice?: true
   notes?: true
   isFrequent?: true
+  formalIntroductionGroup?: true
+  formalIntroductionOrder?: true
   isArchived?: true
   createdAt?: true
   updatedAt?: true
@@ -110,6 +126,8 @@ export type MemberMaxAggregateInputType = {
   currentLodgeOffice?: true
   notes?: true
   isFrequent?: true
+  formalIntroductionGroup?: true
+  formalIntroductionOrder?: true
   isArchived?: true
   createdAt?: true
   updatedAt?: true
@@ -125,6 +143,8 @@ export type MemberCountAggregateInputType = {
   currentLodgeOffice?: true
   notes?: true
   isFrequent?: true
+  formalIntroductionGroup?: true
+  formalIntroductionOrder?: true
   isArchived?: true
   createdAt?: true
   updatedAt?: true
@@ -227,6 +247,8 @@ export type MemberGroupByOutputType = {
   currentLodgeOffice: string | null
   notes: string | null
   isFrequent: boolean
+  formalIntroductionGroup: number | null
+  formalIntroductionOrder: number | null
   isArchived: boolean
   createdAt: Date
   updatedAt: Date
@@ -265,6 +287,8 @@ export type MemberWhereInput = {
   currentLodgeOffice?: Prisma.StringNullableFilter<"Member"> | string | null
   notes?: Prisma.StringNullableFilter<"Member"> | string | null
   isFrequent?: Prisma.BoolFilter<"Member"> | boolean
+  formalIntroductionGroup?: Prisma.IntNullableFilter<"Member"> | number | null
+  formalIntroductionOrder?: Prisma.IntNullableFilter<"Member"> | number | null
   isArchived?: Prisma.BoolFilter<"Member"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Member"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Member"> | Date | string
@@ -281,6 +305,8 @@ export type MemberOrderByWithRelationInput = {
   currentLodgeOffice?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   isFrequent?: Prisma.SortOrder
+  formalIntroductionGroup?: Prisma.SortOrderInput | Prisma.SortOrder
+  formalIntroductionOrder?: Prisma.SortOrderInput | Prisma.SortOrder
   isArchived?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -300,6 +326,8 @@ export type MemberWhereUniqueInput = Prisma.AtLeast<{
   currentLodgeOffice?: Prisma.StringNullableFilter<"Member"> | string | null
   notes?: Prisma.StringNullableFilter<"Member"> | string | null
   isFrequent?: Prisma.BoolFilter<"Member"> | boolean
+  formalIntroductionGroup?: Prisma.IntNullableFilter<"Member"> | number | null
+  formalIntroductionOrder?: Prisma.IntNullableFilter<"Member"> | number | null
   isArchived?: Prisma.BoolFilter<"Member"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Member"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Member"> | Date | string
@@ -316,6 +344,8 @@ export type MemberOrderByWithAggregationInput = {
   currentLodgeOffice?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   isFrequent?: Prisma.SortOrder
+  formalIntroductionGroup?: Prisma.SortOrderInput | Prisma.SortOrder
+  formalIntroductionOrder?: Prisma.SortOrderInput | Prisma.SortOrder
   isArchived?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -339,6 +369,8 @@ export type MemberScalarWhereWithAggregatesInput = {
   currentLodgeOffice?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
   notes?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
   isFrequent?: Prisma.BoolWithAggregatesFilter<"Member"> | boolean
+  formalIntroductionGroup?: Prisma.IntNullableWithAggregatesFilter<"Member"> | number | null
+  formalIntroductionOrder?: Prisma.IntNullableWithAggregatesFilter<"Member"> | number | null
   isArchived?: Prisma.BoolWithAggregatesFilter<"Member"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Member"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Member"> | Date | string
@@ -354,6 +386,8 @@ export type MemberCreateInput = {
   currentLodgeOffice?: string | null
   notes?: string | null
   isFrequent?: boolean
+  formalIntroductionGroup?: number | null
+  formalIntroductionOrder?: number | null
   isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -370,6 +404,8 @@ export type MemberUncheckedCreateInput = {
   currentLodgeOffice?: string | null
   notes?: string | null
   isFrequent?: boolean
+  formalIntroductionGroup?: number | null
+  formalIntroductionOrder?: number | null
   isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -386,6 +422,8 @@ export type MemberUpdateInput = {
   currentLodgeOffice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isFrequent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  formalIntroductionGroup?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  formalIntroductionOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -402,6 +440,8 @@ export type MemberUncheckedUpdateInput = {
   currentLodgeOffice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isFrequent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  formalIntroductionGroup?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  formalIntroductionOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -418,6 +458,8 @@ export type MemberCreateManyInput = {
   currentLodgeOffice?: string | null
   notes?: string | null
   isFrequent?: boolean
+  formalIntroductionGroup?: number | null
+  formalIntroductionOrder?: number | null
   isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -433,6 +475,8 @@ export type MemberUpdateManyMutationInput = {
   currentLodgeOffice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isFrequent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  formalIntroductionGroup?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  formalIntroductionOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -448,6 +492,8 @@ export type MemberUncheckedUpdateManyInput = {
   currentLodgeOffice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isFrequent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  formalIntroductionGroup?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  formalIntroductionOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -471,6 +517,8 @@ export type MemberCountOrderByAggregateInput = {
   currentLodgeOffice?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   isFrequent?: Prisma.SortOrder
+  formalIntroductionGroup?: Prisma.SortOrder
+  formalIntroductionOrder?: Prisma.SortOrder
   isArchived?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -478,6 +526,8 @@ export type MemberCountOrderByAggregateInput = {
 
 export type MemberAvgOrderByAggregateInput = {
   pastMasterYears?: Prisma.SortOrder
+  formalIntroductionGroup?: Prisma.SortOrder
+  formalIntroductionOrder?: Prisma.SortOrder
 }
 
 export type MemberMaxOrderByAggregateInput = {
@@ -489,6 +539,8 @@ export type MemberMaxOrderByAggregateInput = {
   currentLodgeOffice?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   isFrequent?: Prisma.SortOrder
+  formalIntroductionGroup?: Prisma.SortOrder
+  formalIntroductionOrder?: Prisma.SortOrder
   isArchived?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -503,6 +555,8 @@ export type MemberMinOrderByAggregateInput = {
   currentLodgeOffice?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   isFrequent?: Prisma.SortOrder
+  formalIntroductionGroup?: Prisma.SortOrder
+  formalIntroductionOrder?: Prisma.SortOrder
   isArchived?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -510,6 +564,8 @@ export type MemberMinOrderByAggregateInput = {
 
 export type MemberSumOrderByAggregateInput = {
   pastMasterYears?: Prisma.SortOrder
+  formalIntroductionGroup?: Prisma.SortOrder
+  formalIntroductionOrder?: Prisma.SortOrder
 }
 
 export type MemberScalarRelationFilter = {
@@ -536,6 +592,14 @@ export type MemberUpdatepastMasterYearsInput = {
 
 export type BoolFieldUpdateOperationsInput = {
   set?: boolean
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -566,6 +630,8 @@ export type MemberCreateWithoutDistrictPositionsInput = {
   currentLodgeOffice?: string | null
   notes?: string | null
   isFrequent?: boolean
+  formalIntroductionGroup?: number | null
+  formalIntroductionOrder?: number | null
   isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -581,6 +647,8 @@ export type MemberUncheckedCreateWithoutDistrictPositionsInput = {
   currentLodgeOffice?: string | null
   notes?: string | null
   isFrequent?: boolean
+  formalIntroductionGroup?: number | null
+  formalIntroductionOrder?: number | null
   isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -612,6 +680,8 @@ export type MemberUpdateWithoutDistrictPositionsInput = {
   currentLodgeOffice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isFrequent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  formalIntroductionGroup?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  formalIntroductionOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -627,6 +697,8 @@ export type MemberUncheckedUpdateWithoutDistrictPositionsInput = {
   currentLodgeOffice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isFrequent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  formalIntroductionGroup?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  formalIntroductionOrder?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -673,6 +745,8 @@ export type MemberSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   currentLodgeOffice?: boolean
   notes?: boolean
   isFrequent?: boolean
+  formalIntroductionGroup?: boolean
+  formalIntroductionOrder?: boolean
   isArchived?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -690,6 +764,8 @@ export type MemberSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   currentLodgeOffice?: boolean
   notes?: boolean
   isFrequent?: boolean
+  formalIntroductionGroup?: boolean
+  formalIntroductionOrder?: boolean
   isArchived?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -705,6 +781,8 @@ export type MemberSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   currentLodgeOffice?: boolean
   notes?: boolean
   isFrequent?: boolean
+  formalIntroductionGroup?: boolean
+  formalIntroductionOrder?: boolean
   isArchived?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -720,12 +798,14 @@ export type MemberSelectScalar = {
   currentLodgeOffice?: boolean
   notes?: boolean
   isFrequent?: boolean
+  formalIntroductionGroup?: boolean
+  formalIntroductionOrder?: boolean
   isArchived?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type MemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "photo" | "lodge" | "pastMasterYears" | "honorific" | "currentLodgeOffice" | "notes" | "isFrequent" | "isArchived" | "createdAt" | "updatedAt", ExtArgs["result"]["member"]>
+export type MemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "photo" | "lodge" | "pastMasterYears" | "honorific" | "currentLodgeOffice" | "notes" | "isFrequent" | "formalIntroductionGroup" | "formalIntroductionOrder" | "isArchived" | "createdAt" | "updatedAt", ExtArgs["result"]["member"]>
 export type MemberInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   districtPositions?: boolean | Prisma.Member$districtPositionsArgs<ExtArgs>
   _count?: boolean | Prisma.MemberCountOutputTypeDefaultArgs<ExtArgs>
@@ -748,6 +828,8 @@ export type $MemberPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     currentLodgeOffice: string | null
     notes: string | null
     isFrequent: boolean
+    formalIntroductionGroup: number | null
+    formalIntroductionOrder: number | null
     isArchived: boolean
     createdAt: Date
     updatedAt: Date
@@ -1184,6 +1266,8 @@ export interface MemberFieldRefs {
   readonly currentLodgeOffice: Prisma.FieldRef<"Member", 'String'>
   readonly notes: Prisma.FieldRef<"Member", 'String'>
   readonly isFrequent: Prisma.FieldRef<"Member", 'Boolean'>
+  readonly formalIntroductionGroup: Prisma.FieldRef<"Member", 'Int'>
+  readonly formalIntroductionOrder: Prisma.FieldRef<"Member", 'Int'>
   readonly isArchived: Prisma.FieldRef<"Member", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Member", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Member", 'DateTime'>

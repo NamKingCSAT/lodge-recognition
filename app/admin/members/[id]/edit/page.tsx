@@ -44,6 +44,8 @@ async function EditMemberContent({ params }: Props) {
         notes: member.notes,
         isArchived: member.isArchived,
         isFrequent: member.isFrequent,
+        formalIntroductionGroup: member.formalIntroductionGroup,
+        formalIntroductionOrder: member.formalIntroductionOrder,
 
         districtPositions: member.districtPositions.map((position) => ({
           title: position.title,

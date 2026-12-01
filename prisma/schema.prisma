@@ -18,6 +18,8 @@ model Member {
   currentLodgeOffice String?
   notes              String?
   isFrequent Boolean @default(false)
+  formalIntroductionGroup Int?
+  formalIntroductionOrder Int?
 
   districtPositions  DistrictPosition[]
 

@@ -309,31 +309,31 @@ function MemberCard({
           )}
         </div>
 
-        <p className="text-sm text-slate-600">
-          Past Master · {getYearLabel(member)}
-        </p>
-
         {isCompact ? (
           compactTitle && (
             <p className="text-xs font-medium text-blue-700">{compactTitle}</p>
           )
         ) : (
           <>
-            <p className="text-xs text-slate-500">{member.lodge}</p>
-
             {districtLabel && (
-              <p className="mt-1 text-sm font-medium text-blue-700">
+              <p className="mt-1 text-sm font-semibold text-blue-700">
                 {districtLabel}
               </p>
             )}
 
             {member.currentLodgeOffice && (
-              <p className="text-sm text-slate-700">
+              <p className="text-sm font-medium text-slate-700">
                 {member.currentLodgeOffice}
               </p>
             )}
           </>
         )}
+
+        <p className="text-sm text-slate-500">
+          Past Master · {getYearLabel(member)}
+        </p>
+
+        {!isCompact && <p className="text-xs text-slate-400">{member.lodge}</p>}
       </div>
     </>
   );
@@ -375,6 +375,41 @@ function MemberCard({
   );
 }
 
+function FormalMemberCard({
+  member,
+  size,
+}: {
+  member: Member;
+  size: "compact" | "large";
+}) {
+  const districtLabel = getDistrictLabel(member);
+
+  return (
+    <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+      <MemberPhoto member={member} size={size} />
+
+      <div className="min-w-0 flex-1">
+        <h3 className="text-base font-bold text-slate-900">
+          {member.honorific ? `${member.honorific} ` : ""}
+          {member.name}
+        </h3>
+
+        {districtLabel && (
+          <p className="mt-1 text-sm font-semibold text-blue-700">
+            {districtLabel}
+          </p>
+        )}
+
+        {member.currentLodgeOffice && (
+          <p className="mt-1 text-sm text-slate-700">
+            {member.currentLodgeOffice}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
+
 // --------------------
 // Main application
 // --------------------
@@ -399,6 +434,11 @@ export default function RecognitionClient({ members }: { members: Member[] }) {
   const [recognitionView, setRecognitionView] = useState<
     "compact" | "detailed"
   >("detailed");
+
+  const [recognitionMode, setRecognitionMode] = useState<"regular" | "formal">(
+    "regular",
+  );
+
   const selected = useMemo(() => {
     try {
       const parsed: unknown = JSON.parse(attendanceSnapshot);
@@ -478,6 +518,18 @@ export default function RecognitionClient({ members }: { members: Member[] }) {
   // Recognition uses ALL selected members, regardless
   // of directory search/filter settings.
   const attending = members.filter((member) => selectedIds.has(member.id));
+
+  const formalGroups = [1, 2, 3, 4].map((group) => ({
+    group,
+    members: attending
+      .filter((member) => member.formalIntroductionGroup === group)
+      .sort((a, b) => {
+        const aOrder = a.formalIntroductionOrder ?? Number.MAX_SAFE_INTEGER;
+        const bOrder = b.formalIntroductionOrder ?? Number.MAX_SAFE_INTEGER;
+
+        return aOrder - bOrder || a.name.localeCompare(b.name);
+      }),
+  }));
 
   const attendingDistrictOfficers = sortMembers(
     attending.filter(
@@ -740,6 +792,34 @@ export default function RecognitionClient({ members }: { members: Member[] }) {
               </p>
             </div>
 
+            <div className="mb-5 grid grid-cols-2 gap-2 rounded-xl bg-white p-2 shadow-sm">
+              <button
+                type="button"
+                onClick={() => setRecognitionMode("regular")}
+                aria-pressed={recognitionMode === "regular"}
+                className={`rounded-lg px-3 py-3 text-sm font-semibold ${
+                  recognitionMode === "regular"
+                    ? "bg-blue-800 text-white"
+                    : "bg-slate-100 text-slate-700"
+                }`}
+              >
+                Regular
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setRecognitionMode("formal")}
+                aria-pressed={recognitionMode === "formal"}
+                className={`rounded-lg px-3 py-3 text-sm font-semibold ${
+                  recognitionMode === "formal"
+                    ? "bg-blue-800 text-white"
+                    : "bg-slate-100 text-slate-700"
+                }`}
+              >
+                Formal Introductions
+              </button>
+            </div>
+
             <div className="mb-5 flex gap-2 rounded-xl bg-white p-2 shadow-sm">
               <button
                 type="button"
@@ -788,18 +868,119 @@ export default function RecognitionClient({ members }: { members: Member[] }) {
                 Nobody selected yet. Go to Attendance to check in the brethren.
               </p>
             )}
-            {renderGroup(
-              "Visiting District Officers",
-              attendingDistrictOfficers,
-              false,
-              recognitionView === "compact" ? "compact" : "large",
-            )}
 
-            {renderGroup(
-              "Forest City Past Masters",
-              attendingPastMasters,
-              false,
-              recognitionView === "compact" ? "compact" : "large",
+            {recognitionMode === "regular" ? (
+              <>
+                {renderGroup(
+                  "Visiting District Officers",
+                  attendingDistrictOfficers,
+                  false,
+                  recognitionView === "compact" ? "compact" : "large",
+                )}
+
+                {renderGroup(
+                  "Forest City Past Masters",
+                  attendingPastMasters,
+                  false,
+                  recognitionView === "compact" ? "compact" : "large",
+                )}
+              </>
+            ) : (
+              <div className="space-y-5">
+                {[
+                  {
+                    group: "I",
+                    title: "Appointive Officers & Distinguished Visitors",
+                    honors: "No Grand Honors",
+                    description:
+                      "Past District Education Officers, Past DDGMs, Associate Grand Chaplains, Past Grand Tylers, and other qualifying visitors.",
+                  },
+                  {
+                    group: "II",
+                    title: "Grand Lodge Officers & Appointments",
+                    honors: "Grand Honors at the Altar",
+                    description:
+                      "Past Grand Masters, current Grand Lodge officers, District Education Officers, District Advisors, and qualifying DDGMs.",
+                  },
+                  {
+                    group: "III",
+                    title: "Visiting Grand Masters & Deputy Grand Masters",
+                    honors: "Grand Honors at the Altar",
+                    description:
+                      "Visiting Grand Masters and Deputy Grand Masters from other jurisdictions.",
+                  },
+                  {
+                    group: "IV",
+                    title: "Grand Lodge of Ohio",
+                    honors: "Special Reception",
+                    description:
+                      "District Deputy Grand Masters in their assigned lodges, the Deputy Grand Master, and the Grand Master.",
+                  },
+                ].map((item) => (
+                  <section
+                    key={item.group}
+                    className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+                  >
+                    <div className="border-b border-slate-200 bg-slate-50 p-4">
+                      <h3 className="text-lg font-bold text-slate-900">
+                        Group {item.group}
+                      </h3>
+
+                      <p className="mt-1 font-semibold text-slate-800">
+                        {item.title}
+                      </p>
+
+                      <p className="mt-2 text-sm font-medium text-blue-700">
+                        {item.honors}
+                      </p>
+                    </div>
+
+                    <div className="space-y-3 p-4">
+                      <p className="text-sm text-slate-600">
+                        {item.description}
+                      </p>
+
+                      {formalGroups
+                        .find(
+                          (group) =>
+                            group.group ===
+                            ({ I: 1, II: 2, III: 3, IV: 4 } as const)[
+                              item.group as "I" | "II" | "III" | "IV"
+                            ],
+                        )
+
+                        ?.members.map((member) => (
+                          <FormalMemberCard
+                            key={member.id}
+                            member={member}
+                            size={
+                              recognitionView === "compact"
+                                ? "compact"
+                                : "large"
+                            }
+                          />
+                        ))}
+
+                      {!formalGroups.some(
+                        (group) =>
+                          group.group ===
+                            ({ I: 1, II: 2, III: 3, IV: 4 } as const)[
+                              item.group as "I" | "II" | "III" | "IV"
+                            ] && group.members.length > 0,
+                      ) && (
+                        <p className="text-sm italic text-slate-500">
+                          No brethren checked in for this group.
+                        </p>
+                      )}
+                    </div>
+                  </section>
+                ))}
+
+                <p className="text-xs text-slate-500">
+                  Formal introductions follow the Ohio Grand Lodge Officers
+                  Manual. Each brother should be introduced only once.
+                </p>
+              </div>
             )}
 
             {attending.length > 0 && (

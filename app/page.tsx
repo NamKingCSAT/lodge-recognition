@@ -31,6 +31,8 @@ async function LiveRoster() {
     currentLodgeOffice: record.currentLodgeOffice ?? undefined,
     notes: record.notes ?? undefined,
     isFrequent: record.isFrequent,
+    formalIntroductionGroup: record.formalIntroductionGroup,
+    formalIntroductionOrder: record.formalIntroductionOrder,
 
     districtPositions: record.districtPositions.map((position) => ({
       title: position.title,

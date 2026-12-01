@@ -26,6 +26,9 @@ type RosterMember = {
 
 export default function RosterList({ members }: { members: RosterMember[] }) {
   const [search, setSearch] = useState("");
+  const [lodgeFilter, setLodgeFilter] = useState<"all" | "home" | "visiting">(
+    "all",
+  );
   const [status, setStatus] = useState<"active" | "archived" | "all">("active");
   const [sort, setSort] = useState<SortOption>("name-asc");
   type SortOption = "name-asc" | "name-desc" | "year-asc" | "year-desc";
@@ -49,7 +52,17 @@ export default function RosterList({ members }: { members: RosterMember[] }) {
       (status === "active" && !member.isArchived) ||
       (status === "archived" && member.isArchived);
 
-    return matchesSearch && matchesStatus;
+    const isHomeLodge =
+      member.lodge.trim().toLowerCase() === "forest city lodge";
+
+    const matchesLodge =
+      lodgeFilter === "all" ||
+      (lodgeFilter === "home" && isHomeLodge) ||
+      (lodgeFilter === "visiting" &&
+        !isHomeLodge &&
+        member.districtPositions.length > 0);
+
+    return matchesSearch && matchesStatus && matchesLodge;
   });
 
   const sortedMembers = [...filtered].sort((a, b) => {
@@ -108,6 +121,34 @@ export default function RosterList({ members }: { members: RosterMember[] }) {
           placeholder="Search name, lodge, title, or year..."
           className="w-full rounded-xl border border-slate-300 p-3 text-slate-900 outline-none focus:border-blue-600"
         />
+
+        <div className="mt-4">
+          <p className="mb-2 text-sm font-medium text-slate-700">Lodge Group</p>
+
+          <div className="grid grid-cols-3 gap-2">
+            {(
+              [
+                { value: "all", label: "Everyone" },
+                { value: "home", label: "Forest City" },
+                { value: "visiting", label: "Visiting Officers" },
+              ] as const
+            ).map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                onClick={() => setLodgeFilter(option.value)}
+                aria-pressed={lodgeFilter === option.value}
+                className={`rounded-lg px-2 py-3 text-xs font-semibold sm:text-sm ${
+                  lodgeFilter === option.value
+                    ? "bg-blue-800 text-white"
+                    : "bg-slate-100 text-slate-700"
+                }`}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+        </div>
 
         <div className="mt-4 grid grid-cols-3 gap-2">
           {(["active", "archived", "all"] as const).map((option) => (
@@ -186,16 +227,10 @@ export default function RosterList({ members }: { members: RosterMember[] }) {
                 )}
               </div>
 
-              <p className="text-sm text-slate-600">
-                Past Master · {member.pastMasterYears.join(", ") || "Unknown"}
-              </p>
-
-              <p className="text-xs text-slate-500">{member.lodge}</p>
-
               {member.districtPositions.map((position) => (
                 <p
                   key={position.id}
-                  className="mt-1 text-xs font-medium text-blue-700"
+                  className="mt-1 text-sm font-medium text-blue-700"
                 >
                   {position.status === "past" ? "Past " : ""}
                   {position.title}
@@ -203,10 +238,16 @@ export default function RosterList({ members }: { members: RosterMember[] }) {
               ))}
 
               {member.currentLodgeOffice && (
-                <p className="mt-1 text-xs text-slate-600">
+                <p className="text-sm text-slate-700">
                   {member.currentLodgeOffice}
                 </p>
               )}
+
+              <p className="text-sm text-slate-600">
+                Past Master · {member.pastMasterYears.join(", ") || "Unknown"}
+              </p>
+
+              <p className="text-xs text-slate-500">{member.lodge}</p>
 
               {member.isArchived && (
                 <span className="mt-2 inline-block rounded-md bg-slate-200 px-2 py-1 text-xs text-slate-600">

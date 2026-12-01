@@ -53,6 +53,8 @@ export async function PATCH(request: Request, { params }: Context) {
   const name = typeof body.name === "string" ? body.name.trim() : "";
   const lodge = typeof body.lodge === "string" ? body.lodge.trim() : "";
   const years = body.pastMasterYears;
+  const formalIntroductionGroup = body.formalIntroductionGroup;
+  const formalIntroductionOrder = body.formalIntroductionOrder;
   const isFrequent = body.isFrequent;
 
   const optionalText = (value: unknown, max: number) =>
@@ -83,7 +85,18 @@ export async function PATCH(request: Request, { params }: Context) {
     honorific === undefined ||
     currentLodgeOffice === undefined ||
     notes === undefined ||
-    typeof isFrequent !== "boolean"
+    typeof isFrequent !== "boolean" ||
+    (formalIntroductionGroup !== null &&
+      formalIntroductionGroup !== 1 &&
+      formalIntroductionGroup !== 2 &&
+      formalIntroductionGroup !== 3 &&
+      formalIntroductionGroup !== 4) ||
+    (formalIntroductionOrder !== null &&
+      (typeof formalIntroductionOrder !== "number" ||
+        !Number.isInteger(formalIntroductionOrder) ||
+        formalIntroductionOrder < 1 ||
+        formalIntroductionOrder > 9999)) ||
+    (formalIntroductionGroup === null && formalIntroductionOrder !== null)
   ) {
     return NextResponse.json(
       { error: "Invalid member information" },
@@ -160,6 +173,8 @@ export async function PATCH(request: Request, { params }: Context) {
         currentLodgeOffice,
         notes,
         isFrequent,
+        formalIntroductionGroup,
+        formalIntroductionOrder,
         districtPositions: {
           deleteMany: {},
           create: positions,

@@ -23,6 +23,8 @@ type Member = {
   notes: string | null;
   isArchived: boolean;
   isFrequent: boolean;
+  formalIntroductionGroup: number | null;
+  formalIntroductionOrder: number | null;
   districtPositions: Position[];
 };
 
@@ -47,6 +49,12 @@ export default function EditMemberForm({ member }: { member: Member }) {
 
   const [isArchived, setIsArchived] = useState(member.isArchived);
   const [isFrequent, setIsFrequent] = useState(member.isFrequent);
+  const [formalIntroductionGroup, setFormalIntroductionGroup] = useState(
+    member.formalIntroductionGroup?.toString() ?? "",
+  );
+  const [formalIntroductionOrder, setFormalIntroductionOrder] = useState(
+    member.formalIntroductionOrder?.toString() ?? "",
+  );
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
@@ -128,6 +136,12 @@ export default function EditMemberForm({ member }: { member: Member }) {
             currentLodgeOffice: currentOffice,
             notes,
             isFrequent,
+            formalIntroductionGroup: formalIntroductionGroup
+              ? Number(formalIntroductionGroup)
+              : null,
+            formalIntroductionOrder: formalIntroductionOrder.trim()
+              ? Number(formalIntroductionOrder)
+              : null,
             districtPositions: parsedPositions,
           }),
         },
@@ -304,6 +318,68 @@ export default function EditMemberForm({ member }: { member: Member }) {
                   </span>
                 </span>
               </label>
+            </div>
+
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+              <label
+                htmlFor="formalIntroductionGroup"
+                className="block text-sm font-semibold text-slate-900"
+              >
+                Formal Introduction Group
+              </label>
+
+              <p className="mt-1 text-xs text-slate-600">
+                Used during formal District introductions. Leave unassigned for
+                brethren who do not require a formal introduction.
+              </p>
+
+              <select
+                id="formalIntroductionGroup"
+                value={formalIntroductionGroup}
+                onChange={(event) =>
+                  setFormalIntroductionGroup(event.target.value)
+                }
+                className="mt-3 w-full rounded-xl border border-slate-300 bg-white p-3 text-slate-900"
+              >
+                <option value="">Not Assigned</option>
+                <option value="1">
+                  Group I — Appointive Officers & Distinguished Visitors
+                </option>
+                <option value="2">
+                  Group II — Grand Lodge Officers & Appointments
+                </option>
+                <option value="3">
+                  Group III — Visiting Grand Masters & Deputy Grand Masters
+                </option>
+                <option value="4">Group IV — Grand Lodge of Ohio</option>
+              </select>
+
+              <label
+                htmlFor="formalIntroductionOrder"
+                className="mt-4 block text-sm font-semibold text-slate-900"
+              >
+                Introduction Order
+              </label>
+
+              <p className="mt-1 text-xs text-slate-600">
+                Lower numbers appear first within the selected introduction
+                group. Leave blank for alphabetical sorting.
+              </p>
+
+              <input
+                id="formalIntroductionOrder"
+                type="number"
+                min={1}
+                max={9999}
+                step={1}
+                value={formalIntroductionOrder}
+                onChange={(event) =>
+                  setFormalIntroductionOrder(event.target.value)
+                }
+                disabled={!formalIntroductionGroup}
+                placeholder="e.g. 10, 20, 30"
+                className="mt-3 w-full rounded-xl border border-slate-300 bg-white p-3 text-slate-900 disabled:bg-slate-200"
+              />
             </div>
 
             <div className="border-t border-slate-200 pt-5">

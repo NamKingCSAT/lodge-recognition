@@ -27,6 +27,8 @@ export type Member = {
   honorific?: string;
 
   notes?: string;
+  formalIntroductionGroup: number | null;
+  formalIntroductionOrder: number | null;
 };
 /*
 export const members: Member[] = [
