@@ -723,6 +723,43 @@ export default function RecognitionClient({ members }: { members: Member[] }) {
           </div>
         )}
 
+        {/* Floating Practice Controls */}
+        {tab === "attendance" && (
+          <div className="fixed right-3 top-3 z-40 flex flex-col items-end gap-1.5">
+            <button
+              type="button"
+              onClick={() => setPracticeMode((prev) => !prev)}
+              aria-pressed={practiceMode}
+              className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold shadow-md transition ${
+                practiceMode
+                  ? "border-blue-800 bg-blue-800 text-white"
+                  : "border-slate-300 bg-white text-slate-700"
+              }`}
+            >
+              {practiceMode ? "👁 Practice ON" : "👁 Practice OFF"}
+            </button>
+
+            <button
+              type="button"
+              onClick={shuffleCards}
+              disabled={!practiceMode}
+              className="rounded-lg border border-blue-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-blue-800 shadow-md disabled:opacity-50"
+            >
+              🔀 Shuffle
+            </button>
+
+            {shuffledIds && (
+              <button
+                type="button"
+                onClick={() => setShuffledIds(null)}
+                className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-600 shadow-md"
+              >
+                ↺ Restore
+              </button>
+            )}
+          </div>
+        )}
+
         {/* Attendance */}
         {tab === "attendance" && (
           <>
@@ -735,41 +772,6 @@ export default function RecognitionClient({ members }: { members: Member[] }) {
               </div>
 
               <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => setPracticeMode((prev) => !prev)}
-                  aria-pressed={practiceMode}
-                  className={`rounded-lg border px-3 py-2 text-sm font-semibold ${
-                    practiceMode
-                      ? "border-blue-800 bg-blue-800 text-white"
-                      : "border-slate-300 bg-white text-slate-700"
-                  }`}
-                >
-                  {practiceMode ? "Practice: ON" : "Practice: OFF"}
-                </button>
-
-                {practiceMode && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={shuffleCards}
-                      className="rounded-lg border border-blue-300 bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-800"
-                    >
-                      🔀 Shuffle Cards
-                    </button>
-
-                    {shuffledIds && (
-                      <button
-                        type="button"
-                        onClick={() => setShuffledIds(null)}
-                        className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium"
-                      >
-                        Restore Order
-                      </button>
-                    )}
-                  </>
-                )}
-
                 <button
                   type="button"
                   onClick={() => {
