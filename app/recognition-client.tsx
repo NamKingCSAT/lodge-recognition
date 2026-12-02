@@ -148,10 +148,12 @@ function PhotoViewer({
   photo,
   name,
   onClose,
+  hideName = false,
 }: {
   photo: string;
   name: string;
   onClose: () => void;
+  hideName?: boolean;
 }) {
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -191,7 +193,9 @@ function PhotoViewer({
           className="max-h-[80dvh] w-full rounded-xl object-contain"
         />
 
-        <p className="text-center text-xl font-semibold text-white">{name}</p>
+        {!hideName && (
+          <p className="text-center text-xl font-semibold text-white">{name}</p>
+        )}
       </div>
     </div>
   );
@@ -200,9 +204,11 @@ function PhotoViewer({
 function MemberPhoto({
   member,
   size = "normal",
+  hideName = false,
 }: {
   member: Member;
   size?: "compact" | "normal" | "large";
+  hideName?: boolean;
 }) {
   const [failedPhoto, setFailedPhoto] = useState<string | null>(null);
   const [showViewer, setShowViewer] = useState(false);
@@ -236,7 +242,11 @@ function MemberPhoto({
           event.stopPropagation();
           setShowViewer(true);
         }}
-        aria-label={`Enlarge photograph of ${member.name}`}
+        aria-label={
+          hideName
+            ? "Enlarge member photograph"
+            : `Enlarge photograph of ${member.name}`
+        }
         className="shrink-0 cursor-zoom-in rounded-xl"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -252,6 +262,7 @@ function MemberPhoto({
         <PhotoViewer
           photo={member.photo}
           name={member.name}
+          hideName={hideName}
           onClose={() => setShowViewer(false)}
         />
       )}
@@ -269,12 +280,14 @@ function MemberCard({
   checked,
   onToggle,
   size = "normal",
+  practiceMode = false,
 }: {
   member: Member;
   selectable?: boolean;
   checked?: boolean;
   onToggle?: () => void;
   size?: "compact" | "normal" | "large";
+  practiceMode?: boolean;
 }) {
   const districtLabel = getDistrictLabel(member);
   const isCompact = size === "compact";
@@ -295,52 +308,58 @@ function MemberCard({
 
   const content = (
     <>
-      <MemberPhoto member={member} size={size} />
+      <MemberPhoto member={member} size={size} hideName={practiceMode} />
 
-      <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-2">
-          <h3 className="font-semibold text-slate-900">
-            {member.honorific ? `${member.honorific} ` : ""}
-            {member.name}
-          </h3>
+      {!practiceMode && (
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="font-semibold text-slate-900">
+              {member.honorific ? `${member.honorific} ` : ""}
+              {member.name}
+            </h3>
 
-          {selectable && member.isFrequent && (
-            <span
-              title="Frequent attendee"
-              aria-label="Frequent attendee"
-              className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-amber-100 text-xs text-amber-700"
-            >
-              ★
-            </span>
+            {selectable && member.isFrequent && (
+              <span
+                title="Frequent attendee"
+                aria-label="Frequent attendee"
+                className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-amber-100 text-xs text-amber-700"
+              >
+                ★
+              </span>
+            )}
+          </div>
+
+          {isCompact ? (
+            compactTitle && (
+              <p className="text-xs font-medium text-blue-700">
+                {compactTitle}
+              </p>
+            )
+          ) : (
+            <>
+              {districtLabel && (
+                <p className="mt-1 text-sm font-semibold text-blue-700">
+                  {districtLabel}
+                </p>
+              )}
+
+              {member.currentLodgeOffice && (
+                <p className="text-sm font-medium text-slate-700">
+                  {member.currentLodgeOffice}
+                </p>
+              )}
+            </>
+          )}
+
+          <p className="text-sm text-slate-500">
+            Past Master · {getYearLabel(member)}
+          </p>
+
+          {!isCompact && (
+            <p className="text-xs text-slate-400">{member.lodge}</p>
           )}
         </div>
-
-        {isCompact ? (
-          compactTitle && (
-            <p className="text-xs font-medium text-blue-700">{compactTitle}</p>
-          )
-        ) : (
-          <>
-            {districtLabel && (
-              <p className="mt-1 text-sm font-semibold text-blue-700">
-                {districtLabel}
-              </p>
-            )}
-
-            {member.currentLodgeOffice && (
-              <p className="text-sm font-medium text-slate-700">
-                {member.currentLodgeOffice}
-              </p>
-            )}
-          </>
-        )}
-
-        <p className="text-sm text-slate-500">
-          Past Master · {getYearLabel(member)}
-        </p>
-
-        {!isCompact && <p className="text-xs text-slate-400">{member.lodge}</p>}
-      </div>
+      )}
     </>
   );
 
@@ -422,6 +441,8 @@ function FormalMemberCard({
 
 export default function RecognitionClient({ members }: { members: Member[] }) {
   const [tab, setTab] = useState<Tab>("attendance");
+  const [practiceMode, setPracticeMode] = useState(false);
+  const [shuffledIds, setShuffledIds] = useState<string[] | null>(null);
   const [search, setSearch] = useState("");
   const [forestCityExpanded, setForestCityExpanded] = useState(true);
   const [otherLodgesExpanded, setOtherLodgesExpanded] = useState(true);
@@ -471,6 +492,18 @@ export default function RecognitionClient({ members }: { members: Member[] }) {
     }
   }
 
+  function shuffleCards() {
+    const ids = members.map((member) => member.id);
+
+    // Fisher-Yates shuffle
+    for (let i = ids.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [ids[i], ids[j]] = [ids[j], ids[i]];
+    }
+
+    setShuffledIds(ids);
+  }
+
   function toggleMember(id: string) {
     const next = selectedIds.has(id)
       ? selected.filter((value) => value !== id)
@@ -503,7 +536,15 @@ export default function RecognitionClient({ members }: { members: Member[] }) {
   });
 
   // IMPORTANT: This goes AFTER the closing });
-  const sortedFilteredMembers = sortAttendanceMembers(filteredMembers, sort);
+
+  const sortedFilteredMembers = shuffledIds
+    ? [...filteredMembers].sort((a, b) => {
+        const aIndex = shuffledIds.indexOf(a.id);
+        const bIndex = shuffledIds.indexOf(b.id);
+
+        return aIndex - bIndex;
+      })
+    : sortAttendanceMembers(filteredMembers, sort);
 
   const forestCityMembers = sortedFilteredMembers.filter(
     (member) => member.lodge.trim().toLowerCase() === HOME_LODGE.toLowerCase(),
@@ -693,21 +734,58 @@ export default function RecognitionClient({ members }: { members: Member[] }) {
                 </p>
               </div>
 
-              <button
-                type="button"
-                onClick={() => {
-                  if (
-                    window.confirm(
-                      "Start a new meeting? This will clear all attendance selections.",
-                    )
-                  ) {
-                    saveAttendance([]);
-                  }
-                }}
-                className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium"
-              >
-                New Meeting
-              </button>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => setPracticeMode((prev) => !prev)}
+                  aria-pressed={practiceMode}
+                  className={`rounded-lg border px-3 py-2 text-sm font-semibold ${
+                    practiceMode
+                      ? "border-blue-800 bg-blue-800 text-white"
+                      : "border-slate-300 bg-white text-slate-700"
+                  }`}
+                >
+                  {practiceMode ? "Practice: ON" : "Practice: OFF"}
+                </button>
+
+                {practiceMode && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={shuffleCards}
+                      className="rounded-lg border border-blue-300 bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-800"
+                    >
+                      🔀 Shuffle Cards
+                    </button>
+
+                    {shuffledIds && (
+                      <button
+                        type="button"
+                        onClick={() => setShuffledIds(null)}
+                        className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium"
+                      >
+                        Restore Order
+                      </button>
+                    )}
+                  </>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (
+                      window.confirm(
+                        "Start a new meeting? This will clear all attendance selections.",
+                      )
+                    ) {
+                      saveAttendance([]);
+                    }
+                  }}
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium"
+                >
+                  New Meeting
+                </button>
+              </div>
             </div>
 
             <section className="mb-7">
@@ -735,6 +813,7 @@ export default function RecognitionClient({ members }: { members: Member[] }) {
                       selectable
                       checked={selectedIds.has(member.id)}
                       onToggle={() => toggleMember(member.id)}
+                      practiceMode={practiceMode}
                     />
                   ))}
                 </div>
@@ -767,6 +846,7 @@ export default function RecognitionClient({ members }: { members: Member[] }) {
                       selectable
                       checked={selectedIds.has(member.id)}
                       onToggle={() => toggleMember(member.id)}
+                      practiceMode={practiceMode}
                     />
                   ))}
                 </div>
